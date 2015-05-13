@@ -195,8 +195,8 @@ The recombinering designs use AOS, which finds single oligos in a given region.
 Run Primer3 or AOS to find potential oligos for design.
 
 ### Primer3 Wrapper
-
-TODO
+Wrapper around Primer3, formats input parameters to send to Primer3 and parses output
+from Primer3 into data we can use. For more detailed notes see [[Primer3 Wiki|Primer3]]
 
 ### AOS Wrapper
 There is a step before AOS runs that takes the oligo target region coordinates file produced
