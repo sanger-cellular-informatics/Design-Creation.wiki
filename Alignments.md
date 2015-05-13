@@ -5,21 +5,21 @@ Input is query fasta file with sequence of multiple candidate oligos.
 Main output is hash which stores the number of genomic hits each oligo got.
 
 ## Steps
-1 Run `bwa aln` against query sequences, output is a `sai` binary file.
+1. Run `bwa aln` against query sequences, output is a `sai` binary file.
     * Search run with `-N` flag to return all hits
     * By default only allow 2 mismatches over query sequence
     * Disable gapped alignments wth `-o 0` option
-2 Convert `sai` binary file into a `sam` file using `bwa samse` command.
-3 Create a new `sam` file with each hit in a sepearte line using `xa2multi.pl` script.
-4 Parse the multi `sam` file to produce a hash with oligos against number of genomic hits.
+1. Convert `sai` binary file into a `sam` file using `bwa samse` command.
+1. Create a new `sam` file with each hit in a sepearte line using `xa2multi.pl` script.
+1. Parse the multi `sam` file to produce a hash with oligos against number of genomic hits.
 
 # Exonerate
 Same basic idea as above, but use `exonerate` instead of `bwa aln`.
 
 ## Steps
-1 Run `exonerate` against query file
+1. Run `exonerate` against query file
     * By default take the top 20 hits with a score of 65 or above
-2 Parse the output file from exonerate to produce a hash with oligos against number of genomic hits.
+1. Parse the output file from exonerate to produce a hash with oligos against number of genomic hits.
     * Store number of exact matches as well
 
 
