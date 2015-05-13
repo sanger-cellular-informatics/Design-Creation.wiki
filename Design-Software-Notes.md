@@ -105,7 +105,7 @@ A brief breakdown of the main modules / namespaces, more detailed notes can be f
 * Sharing code here also enables easier testing, the test classes can comsume this role as well.
 
 | Role                                                                                                                         | Description                                                  |
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
 | [Common](https://github.com/htgt/Design-Creation/blob/devel/lib/DesignCreate/Role/Common.pm)                                 | Common methods and attributes shared for all command modules |
 | [AOS](https://github.com/htgt/Design-Creation/blob/devel/lib/DesignCreate/Role/AOS.pm)                                       | Role used to running AOS                                     |
 | [EnsEMBL](https://github.com/htgt/Design-Creation/blob/devel/lib/DesignCreate/Role/EnsEMBL.pm)                               | Accessor to EnsEMBL API                                      |
