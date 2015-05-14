@@ -124,6 +124,7 @@ A brief breakdown of the main modules / namespaces, more detailed notes can be f
 * We use dynamically created Moose::Meta::Class's to test against
     * This is done so we don't need to create multiple boilerplate test classes that only differ by what role they consume
 * We create a mock LIMS2::REST::Client object to test the updating of design attempt records.
+* Each test class has a `.t` file in the test directory to run it.
 
 ## Test::ObjectRole::DesignCreate
 * Superclass for all test objects created via `Moose::Meta::Class->create`
