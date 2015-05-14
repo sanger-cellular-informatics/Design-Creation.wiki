@@ -123,20 +123,36 @@ A brief breakdown of the main modules / namespaces, more detailed notes can be f
 * To unit test this code we need to create a object and make it consume the DesignCreate::CmdRole role we want to test against
 * We use dynamically created Moose::Meta::Class's to test against
     * This is done so we don't need to create multiple boilerplate test classes that only differ by what role they consume
+* We create a mock LIMS2::REST::Client object to test the updating of design attempt records.
 
-### Test::DesignCreate::Class
-* Base Test::Class object, all test modules are children of this class.
-* Has a get_test_object_metaclass method that creates metaclasses for test objects we test against
-    * The base class for the test objects is Test::ObjectRole::DesignCreate ( see below )
-    * The test object consumes the role that is currently being tested ( defined by class data: test_role )
-    * A metaclass is returned and the new functions can be called on this to create test objects
-    * Also can optionally consume extra roles if required
+## Test::ObjectRole::DesignCreate
+* Superclass for all test objects created via `Moose::Meta::Class->create`
+* Consumes `DesignCreate::Role::Common`& `DesignCreate::Role::EnsEMBL` roles.
+* Has method for dealing with updating design attempts via mock LIMS2 API.
 
-### Test::ObjectRole::DesignCreate
-* Superclass for all test objects
-* Like a cut down version of DesignCreate::Action
-* Does not consume MooseX::App::Cmd, skips attributes directly linked to it as well
+## CmdStep Tests
+* [Test::DesignCreate::CmdStep](https://github.com/htgt/Design-Creation/blob/devel/t/lib/Test/DesignCreate/CmdStep.pm) is the base Test::Class object for all tests in this namespace.
+    * Has a get_test_object_metaclass method that creates metaclasses for test objects we test against
+        * The base class for the test objects is Test::ObjectRole::DesignCreate
+        * The test object consumes the role that is currently being tested ( defined by class data: test_role )
+        * A metaclass is returned and the new functions can be called on this to create test objects
+        * Also can optionally consume extra roles if required
+    * Has a get_mock_lims2_api method that returns a mock LIMS2::REST::Client object to test against.
+* Tests in this namespace are unit tests, each subroutine should be tested.
+* The corresponding command line command is also tested to make sure it can run with no errors.
+* The `test_role` class data variable defines which `DesignCreate::CmdRole` we are testing.
+* Usually has a corresponding [test_data](https://github.com/htgt/Design-Creation/tree/devel/t/test_data) directory to store data needed to run tests.
 
+## DesignCreate::Role Tests
+* Tests for the `DesignCreate::Role` roles are also tested through a similar framework as above.
+
+## CmdComplete Tests
+* [Test::DesignCreate::CmdComplete](https://github.com/htgt/Design-Creation/blob/devel/t/lib/Test/DesignCreate/CmdComplete.pm) is the base class for all tests in this namespace.
+* These tests just execute the command line command, making use it can run with no errors.
+
+## Util Testing
+* Util testing is done outsite the above framework.
+* Still uses `Test::Class` but each test constructs its own test object to test against.
 
 # Command Roles
 
