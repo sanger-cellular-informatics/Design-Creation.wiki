@@ -25,6 +25,17 @@ cpanm -n --prompt --local-lib perl v0.036.tar.gz
     * Shared template toolkit files: [shared_templates](https://github.com/htgt/WebApp-Common/tree/devel/shared_templates)
     * Shared javascript files: [js](https://github.com/htgt/WebApp-Common/tree/devel/shared_static/js)
 * Both interfaces are mostly identical.
+* When developing on LIMS2 or WGE and you need to modify WebAppCommon code you will want to setup some environment variables so your dev app knows to look in your work directories: 
+    * the example below points to my folder locations, yours will of course be different
+
+```
+export SHARED_WEBAPP_TT_DIR=/nfs/users/nfs_s/sp12/workspace/WebApp-Common/shared_templates
+export SHARED_WEBAPP_STATIC_DIR=/nfs/users/nfs_s/sp12/workspace/WebApp-Common/shared_static
+export FARM3_BSUB_WRAPPER=/nfs/users/nfs_s/sp12/workspace/LIMS2-Webapp/tmp/run_in_farm3_devel
+export LIMS2_REST_CLIENT_CONFIG=/nfs/users/nfs_s/sp12/workspace/LIMS2-HTGT-Migrate/tmp/lims2-sp12-rest-client.conf
+export DEFAULT_DESIGNS_DIR=/lustre/scratch110/sanger/sp12/lims2_design_test
+export PERL5LIB=/nfs/users/nfs_s/sp12/workspace/WebApp-Common/lib:$PERL5LIB
+```
 
 ## Farm Job Submisson
 * Both website submit the design creation jobs to our farm.
