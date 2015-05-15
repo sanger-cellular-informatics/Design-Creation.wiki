@@ -3,6 +3,12 @@ Instructions on how to use this software to create designs.
 There is a GUI interface to create Gibson designs in [LIMS2](http://www.sanger.ac.uk/htgt/lims2/user/gibson_design_gene_pick) and [WGE](http://www.sanger.ac.uk/htgt/wge/gibson_designer).
 You should use these if possible, otherwise the rest of this wiki explains how to run this software from the command line and how to run in multiple designs at a time.
 
+# API
+* The API client for both systems is [LIMS2::REST::Client](https://github.com/htgt/LIMS2-REST-Client).
+* The setup for the API is done through a YAML config file, the path to which is always stored in the `LIMS2_REST_CLIENT_CONFIG` env variable.
+    * Example file: `/nfs/team87/farm3_lims2_vms/conf/lims2-live-rest-client.conf`
+* Make sure to point to the correct config file before running any designs with the --persist flag.
+
 # Setup
 * ssh into one of our t87 vms.
     ssh t87-dev
@@ -30,7 +36,7 @@ You should use these if possible, otherwise the rest of this wiki explains how t
 ```
 
 * Important Parameters:
-    * --persist : saves the design in LIMS2
+    * --persist : saves the design in LIMS2 / WGE
     * --dir : Path to the working directory
     * --debug : Show more logging output
     * --target-gene : Name of target gene
