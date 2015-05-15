@@ -1,12 +1,21 @@
 Create a LIMS2 / WGE design for a given target.
 
-# Basics
+# Process Overview
 1. Specify target region for design.
 2. Determine the coordinates of the regions the oligos will be found in.
 3. Produce list of possible oligos/primers, using Primer3 or AOS.
 4. Filter and rank oligos, pick the best one of each type.
 5. Consolidate Design Data
 6. Persist design with oligos to LIMS2 or WGE.
+
+There are 2 basic types of designs this software create:
+* Legacy designs: using gateway recombineering
+    * Must duplicate methods used by old design creation software
+    * Because of this uses `AOS` for oligo generation and `exonerate` to carry out genomic specificity checks.
+    * Requires large 50 bp oligos
+* Gibson designs: uses Gibson assembly technique.
+    * Uses `Primer3` for oligo generation and `bwa aln` for genomic specificity checks.
+    * Uses smaller oligos, around 25 base pairs.
 
 * * *
 
