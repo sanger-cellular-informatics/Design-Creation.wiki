@@ -12,5 +12,6 @@ There are a number of wiki articles available with details of different aspects 
 * [[Alignments]] : Notes on the global specificity checks we carry out on the oligos
 * [[Design-Fail]] : Some ideas on how to work with failed design attempts.
 * [[Gibson-Designs]] : Details of designs used for Gibson assembly.
+* [[Short-Arm-Designs]] : Shortening the arms of current legacy designs.
 * [[Primer3]] : How we use Primer3
 * [[Possible-Future-Work]] : Ideas for future development work to improve software
