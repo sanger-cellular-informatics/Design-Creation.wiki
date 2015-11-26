@@ -143,7 +143,7 @@ Defined regions oligos must be located in based on type of design
 # Workflow
 
 ## 1: Specify Target Area
-Specify a targetion region for the design, you can either target a specific set of exons on
+Specify a targeting region for the design, you can either target a specific set of exons on
 a gene or a custom location on the genome.
 This step outputs a yaml file with a set of coordinates for the target region.
 
