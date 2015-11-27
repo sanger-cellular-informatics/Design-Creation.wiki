@@ -43,3 +43,26 @@ The key differences are:
                                                     |---------|         > f5F Region Offset
                                                               |---|     > f5F Region Length
 ```
+
+### Converting Gibson-Deletion to Fusion-Deletion
+#### 3F Conversion
+oligo_length is from Gibson oligo, as recombineering oligos need to be 50mers
+* Chr_start
+`=IF(Strand=1,Start_coordinate, else Start_coordinate-(50-oligo_length))`
+
+* Chr_end
+`=IF(Strand=1,End_coordinate+(50-oligo_length), else End_coordinate)`
+
+#### 5F Conversion
+* Chr_start
+`=IF(Strand=1,Start_coordinate-(50-oligo_length),else Start_coordinate)`
+
+* Chr_end
+`=IF(Strand=1,End_coordinate, else End_coordinate+(50-oligo_length))`
+
+#### Oligo Sequence.
+* 5R to Fusion
+`IF Strand = 1, then oligo is fwd (complement), else is rev (reverse_complement)`
+
+* 3F to Fusion
+`IF Strand = 1, then oligo is rev (rev_complement), else is fwd (complement)`
