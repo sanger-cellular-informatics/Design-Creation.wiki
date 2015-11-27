@@ -60,7 +60,7 @@ oligo_length is from Gibson oligo, as recombineering oligos need to be 50mers
 * Chr_end
 `=IF(Strand=1,End_coordinate, else End_coordinate+(50-oligo_length))`
 
-#### Oligo Sequence.
+#### Oligo Sequence
 * 5R to Fusion
 `IF Strand = 1, then oligo is fwd (complement), else is rev (reverse_complement)`
 
