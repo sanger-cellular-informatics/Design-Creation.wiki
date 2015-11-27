@@ -15,3 +15,4 @@ There are a number of wiki articles available with details of different aspects 
 * [[Short-Arm-Designs]] : Shortening the arms of current legacy designs.
 * [[Primer3]] : How we use Primer3
 * [[Possible-Future-Work]] : Ideas for future development work to improve software
+* [[Fusion-Deletion]] : Details of the changes made for Fusion designs
