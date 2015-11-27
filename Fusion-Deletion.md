@@ -1,4 +1,14 @@
-### +ve Stranded Design
+Fusion-Deletion designs are similar to Gibson-Deletion designs. 
+The key differences are:
+* Five prime region spanned to cover the whole region
+* Three prime region spans inner region from what was 5R on the Gibson-Deletion to 3F
+* 5R and 3F have become U5 and D3
+    * These have been extended to 50nt
+* 5F and 3R have been shortened to 15nt
+    * These will be known as f5F and f3R
+
+
+### +ve Stranded Design 
 
 ```
 |--                       five prime region                     --|
