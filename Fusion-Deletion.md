@@ -66,3 +66,6 @@ oligo_length is from Gibson oligo, as recombineering oligos need to be 50mers
 
 * 3F to Fusion
 `IF Strand = 1, then oligo is rev (rev_complement), else is fwd (complement)`
+
+### Gibson - Fusion conversion
+The conversion is started by LIMS2's Create Design page. The modify_fusion_oligos function in the ConsolidateDesignData module is the only section utilised by LIMS2. Minor changes have been made to allow for the conversion to only complete what is necessary for the conversion. At the current moment there is no way to convert a design from the command line.
